@@ -779,3 +779,292 @@ table tbody tr:hover {
     color: #94a3b8;
 }
 
+
+
+
+/* ==========================================
+   TEAM STORE - DASHBOARD PREMIUM REDESIGN
+   ========================================== */
+
+body:not(.login-page) {
+    background: #f5f6fb !important;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* SIDEBAR */
+body:not(.login-page) .sidebar {
+    background: #111827 !important;
+    border-color: #263247 !important;
+    width: 260px;
+}
+
+body:not(.login-page) .sidebar .brand-mark {
+    background: linear-gradient(135deg, #818cf8, #4f46e5);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px #6366f155;
+}
+
+body:not(.login-page) .sidebar .nav-label {
+    color: #718096;
+    padding-top: 10px;
+}
+
+body:not(.login-page) .sidebar .nav-link {
+    color: #aab4c5;
+    border-radius: 11px;
+    padding: 13px 14px;
+    margin: 5px 0;
+}
+
+body:not(.login-page) .sidebar .nav-link:hover,
+body:not(.login-page) .sidebar .nav-link.active {
+    background: #293451 !important;
+    color: #a5b4fc !important;
+}
+
+body:not(.login-page) .sidebar .rounded-xl {
+    background: #1e293b !important;
+}
+
+/* TOP HEADER */
+body:not(.login-page) header {
+    background: rgba(255,255,255,.92) !important;
+    border-color: #e8eaf2 !important;
+    min-height: 76px;
+}
+
+body:not(.login-page) header h1 {
+    color: #172033;
+    font-size: 21px;
+    letter-spacing: -.5px;
+}
+
+/* MAIN WORKSPACE */
+body:not(.login-page) main > section {
+    padding-top: 35px;
+    padding-bottom: 45px;
+}
+
+body:not(.login-page) #productsView > div:first-child h2,
+body:not(.login-page) #usersView h2 {
+    color: #172033;
+    font-size: 27px;
+    letter-spacing: -.8px;
+}
+
+body:not(.login-page) #productsView > div:first-child p,
+body:not(.login-page) #usersView p {
+    color: #7b8497;
+}
+
+/* STATISTICS */
+body:not(.login-page) .stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 23px;
+    border: 1px solid #eaecf3;
+    border-radius: 17px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(25,35,60,.035);
+    transition: transform .2s, box-shadow .2s;
+}
+
+body:not(.login-page) .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(25,35,60,.08);
+}
+
+body:not(.login-page) .stat-card::after {
+    content: "";
+    position: absolute;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: #eef0ff;
+    right: -38px;
+    top: -43px;
+    opacity: .8;
+}
+
+body:not(.login-page) .stat-card p {
+    position: relative;
+    z-index: 1;
+    color: #8791a5;
+    font-size: 12px;
+    letter-spacing: .3px;
+}
+
+body:not(.login-page) .stat-card strong {
+    position: relative;
+    z-index: 1;
+    color: #172033;
+    font-size: 31px;
+    margin: 12px 0 5px;
+}
+
+body:not(.login-page) .stat-card span {
+    position: relative;
+    z-index: 1;
+    color: #a0a8b8;
+}
+
+/* PRODUCT AREA */
+body:not(.login-page) #productsView > div.bg-white {
+    border: 1px solid #e9ebf2 !important;
+    border-radius: 18px !important;
+    padding: 22px !important;
+    box-shadow: 0 6px 25px rgba(25,35,60,.035) !important;
+}
+
+/* SEARCH AND FILTERS */
+body:not(.login-page) .field {
+    min-height: 45px;
+    border: 1px solid #e5e8f0;
+    border-radius: 11px;
+    background: #fbfcfe;
+    padding: 11px 14px;
+    font-size: 13px;
+}
+
+body:not(.login-page) .field:focus {
+    border-color: #818cf8;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(99,102,241,.1);
+}
+
+/* BUTTONS */
+body:not(.login-page) .primary-btn {
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    box-shadow: 0 5px 14px rgba(79,70,229,.2);
+}
+
+body:not(.login-page) .primary-btn:hover {
+    background: linear-gradient(135deg, #5558e8, #4338ca);
+    box-shadow: 0 8px 18px rgba(79,70,229,.25);
+}
+
+body:not(.login-page) .icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+}
+
+/* PRODUCT TABLE */
+body:not(.login-page) table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+body:not(.login-page) table th {
+    padding: 17px 12px;
+    background: #f9fafc;
+    color: #8992a5;
+    font-size: 10px;
+    letter-spacing: .1em;
+}
+
+body:not(.login-page) table td {
+    padding: 17px 12px;
+    color: #344054;
+    font-size: 12px;
+    border-bottom: 1px solid #f0f1f5;
+}
+
+body:not(.login-page) table tbody tr {
+    transition: background .2s;
+}
+
+body:not(.login-page) table tbody tr:hover {
+    background: #f8f9ff;
+}
+
+body:not(.login-page) .product-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f3f4f8;
+}
+
+/* PAGINATION */
+body:not(.login-page) .page-btn {
+    border-radius: 9px;
+    padding: 9px 13px;
+    border-color: #e5e7ef;
+}
+
+/* DARK MODE */
+.dark body:not(.login-page) {
+    background: #0b1120 !important;
+}
+
+.dark body:not(.login-page) header {
+    background: #111827 !important;
+    border-color: #263247 !important;
+}
+
+.dark body:not(.login-page) header h1,
+.dark body:not(.login-page) #productsView > div:first-child h2,
+.dark body:not(.login-page) #usersView h2 {
+    color: #f1f5f9;
+}
+
+.dark body:not(.login-page) #productsView > div.bg-white,
+.dark body:not(.login-page) .stat-card {
+    background: #151f30 !important;
+    border-color: #263247 !important;
+}
+
+.dark body:not(.login-page) .stat-card strong {
+    color: #f8fafc;
+}
+
+.dark body:not(.login-page) .stat-card::after {
+    background: #293451;
+}
+
+.dark body:not(.login-page) .field {
+    background: #111827;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+.dark body:not(.login-page) table th {
+    background: #111827;
+    border-color: #263247;
+}
+
+.dark body:not(.login-page) table td {
+    color: #cbd5e1;
+    border-color: #263247;
+}
+
+.dark body:not(.login-page) table tbody tr:hover {
+    background: #1e293b;
+}
+
+.dark body:not(.login-page) .product-img {
+    background: #263247;
+}
+
+.dark body:not(.login-page) .stat-card p,
+.dark body:not(.login-page) .stat-card span {
+    color: #94a3b8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    body:not(.login-page) main > section {
+        padding: 22px 15px;
+    }
+
+    body:not(.login-page) #productsView > div.bg-white {
+        padding: 14px !important;
+    }
+
+    body:not(.login-page) .stat-card {
+        padding: 18px;
+    }
+}
