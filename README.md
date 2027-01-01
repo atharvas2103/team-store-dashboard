@@ -62,3 +62,23 @@ The role checks in this assignment control what the frontend displays. They are 
 4. Sign in as a moderator to show add/edit and the absence of delete/team navigation.
 5. Sign in as an admin to show delete confirmation and team member list.
 6. Explain DummyJSON's simulated writes and why production authorization must be server-side.
+
+
+
+## Screenshots
+
+### Screenshot 1
+![team member page](screenshots/%7B824C4B57-B698-4222-8F5A-CBB44D948220%7D.png)
+
+### Screenshot 2
+![login page](screenshots/%7B97CC6136-6734-482E-893D-2CD93E8C999E%7D.png)
+
+### Screenshot 3
+![edit product](screenshots/%7BDE6A864A-A12B-4147-9CA7-61FE4276B2B1%7D.png)
+
+### Screenshot 4
+![add product](screenshots/%7BE053CA5E-9499-4C0E-B012-C35B072AE239%7D.png)
+
+### Screenshot 5
+![products page](screenshots/%7BE212E258-60C3-4C64-AF4B-1499A7326BF0%7D.png)
+
