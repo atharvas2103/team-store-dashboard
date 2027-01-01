@@ -3,6 +3,10 @@ const BASE_URL = 'https://dummyjson.com';
 
 let refreshPromise = null;
 
+/* =========================================
+   REFRESH ACCESS TOKEN
+========================================= */
+
 async function refreshAccessToken() {
   const refreshToken = sessionStorage.getItem('teamstore_refresh');
 
@@ -14,7 +18,9 @@ async function refreshAccessToken() {
     refreshPromise = (async () => {
       const response = await fetch(`${BASE_URL}/auth/refresh`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({
           refreshToken,
           expiresInMins: 30
@@ -27,13 +33,20 @@ async function refreshAccessToken() {
         throw new Error('Session expired. Please sign in again.');
       }
 
-      sessionStorage.setItem('teamstore_access', data.accessToken);
+      sessionStorage.setItem(
+        'teamstore_access',
+        data.accessToken
+      );
 
       if (data.refreshToken) {
-        sessionStorage.setItem('teamstore_refresh', data.refreshToken);
+        sessionStorage.setItem(
+          'teamstore_refresh',
+          data.refreshToken
+        );
       }
 
       return data.accessToken;
+
     })().finally(() => {
       refreshPromise = null;
     });
@@ -42,11 +55,22 @@ async function refreshAccessToken() {
   return refreshPromise;
 }
 
+/* =========================================
+   COMMON API REQUEST
+========================================= */
+
 export async function apiRequest(
   path,
-  { method = 'GET', body, token, headers = {}, ...options } = {}
+  {
+    method = 'GET',
+    body,
+    token,
+    headers = {},
+    ...options
+  } = {}
 ) {
-  const makeRequest = (accessToken) => {
+
+  const makeRequest = accessToken => {
     const requestHeaders = { ...headers };
 
     if (body !== undefined) {
@@ -60,23 +84,35 @@ export async function apiRequest(
     return fetch(`${BASE_URL}${path}`, {
       method,
       headers: requestHeaders,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined
+        ? undefined
+        : JSON.stringify(body),
       ...options
     });
   };
 
-  let accessToken = token || sessionStorage.getItem('teamstore_access');
+  let accessToken =
+    token || sessionStorage.getItem('teamstore_access');
+
   let response = await makeRequest(accessToken);
 
-  if (response.status === 401 && path !== '/auth/refresh' && path !== '/auth/login') {
+  // Handle expired access token
+  if (
+    response.status === 401 &&
+    path !== '/auth/refresh' &&
+    path !== '/auth/login'
+  ) {
     try {
       accessToken = await refreshAccessToken();
       response = await makeRequest(accessToken);
+
     } catch (error) {
       sessionStorage.removeItem('teamstore_access');
       sessionStorage.removeItem('teamstore_refresh');
       sessionStorage.removeItem('teamstore_profile');
+
       location.replace('login.html');
+
       throw error;
     }
   }
@@ -85,30 +121,48 @@ export async function apiRequest(
 
   if (!response.ok) {
     const error = new Error(
-      data.message || data.error || `Request failed (${response.status})`
+      data.message ||
+      data.error ||
+      `Request failed (${response.status})`
     );
+
     error.status = response.status;
+
     throw error;
   }
 
   return data;
 }
 
+/* =========================================
+   API METHODS
+========================================= */
+
 export const api = {
+
+  // Authentication
   login: credentials =>
     apiRequest('/auth/login', {
       method: 'POST',
-      body: { ...credentials, expiresInMins: 30 }
+      body: {
+        ...credentials,
+        expiresInMins: 30
+      }
     }),
 
-  me: token => apiRequest('/auth/me', { token }),
+  me: token =>
+    apiRequest('/auth/me', { token }),
 
   refresh: refreshToken =>
     apiRequest('/auth/refresh', {
       method: 'POST',
-      body: { refreshToken, expiresInMins: 30 }
+      body: {
+        refreshToken,
+        expiresInMins: 30
+      }
     }),
 
+  // Products
   products: (limit = 10, skip = 0) =>
     apiRequest(`/products?limit=${limit}&skip=${skip}`),
 
@@ -117,16 +171,37 @@ export const api = {
       `/products/search?q=${encodeURIComponent(query)}&limit=${limit}&skip=${skip}`
     ),
 
-  categories: () => apiRequest('/products/category-list'),
+  categories: () =>
+    apiRequest('/products/category-list'),
 
-  addProduct: body => apiRequest('/products/add', { method: 'POST', body }),
+  addProduct: body =>
+    apiRequest('/products/add', {
+      method: 'POST',
+      body
+    }),
 
   updateProduct: (id, body) =>
-    apiRequest(`/products/${id}`, { method: 'PUT', body }),
+    apiRequest(`/products/${id}`, {
+      method: 'PUT',
+      body
+    }),
 
   deleteProduct: id =>
-    apiRequest(`/products/${id}`, { method: 'DELETE' }),
+    apiRequest(`/products/${id}`, {
+      method: 'DELETE'
+    }),
 
+  // Update user
+  updateUser: (id, body) =>
+    apiRequest(`/users/${id}`, {
+      method: 'PUT',
+      body
+    }),
+
+  // Team members
   users: () =>
-    apiRequest('/users?limit=100&select=id,firstName,lastName,email,username,role,image')
+    apiRequest(
+      '/users?limit=100&select=id,firstName,lastName,email,username,role,image'
+    )
+
 };
