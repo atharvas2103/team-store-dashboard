@@ -1068,3 +1068,126 @@ body:not(.login-page) .page-btn {
         padding: 18px;
     }
 }
+
+
+
+/* ===== REFINED SIDEBAR ===== */
+
+#sidebar {
+    width: 260px !important;
+    background: #111827 !important;
+    border-right: 1px solid #263247 !important;
+    color: #f8fafc !important;
+    box-shadow: 8px 0 30px rgba(15, 23, 42, .06);
+}
+
+/* Brand section */
+#sidebar > div:first-child {
+    min-height: 88px;
+    padding: 0 25px;
+    border-bottom: 1px solid #273449 !important;
+}
+
+#sidebar .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #818cf8, #4f46e5);
+    color: white;
+    box-shadow: 0 5px 18px #6366f155;
+}
+
+#sidebar > div:first-child p:first-child {
+    color: #f8fafc !important;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+#sidebar > div:first-child p:last-child {
+    color: #94a3b8 !important;
+    font-size: 11px;
+}
+
+/* Navigation heading */
+#sidebar .nav-label {
+    color: #64748b !important;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 8px 12px 14px;
+}
+
+/* Navigation links */
+#sidebar .nav-link {
+    min-height: 47px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 15px;
+    margin: 5px 0;
+    border-radius: 11px;
+    color: #aab6c8 !important;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+#sidebar .nav-link span {
+    width: 22px;
+    font-size: 18px;
+    color: #94a3b8;
+}
+
+#sidebar .nav-link:hover {
+    background: #1e293b !important;
+    color: white !important;
+    transform: translateX(2px);
+}
+
+#sidebar .nav-link.active {
+    background: linear-gradient(100deg, #373b75, #292e55) !important;
+    color: #c7d2fe !important;
+    box-shadow: inset 3px 0 #818cf8;
+}
+
+#sidebar .nav-link.active span {
+    color: #a5b4fc;
+}
+
+/* Bottom information card */
+#sidebar > div:last-child > div {
+    background: #1b2638 !important;
+    border: 1px solid #2b3a50;
+    border-radius: 13px;
+    padding: 17px;
+}
+
+#sidebar > div:last-child > div p:first-child {
+    color: #a5b4fc !important;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#sidebar > div:last-child > div p:last-child {
+    color: #9caabe !important;
+    line-height: 1.6;
+}
+
+/* Sign out */
+#sidebar #logoutBtn {
+    color: #fda4af !important;
+    margin-top: 15px;
+}
+
+#sidebar #logoutBtn:hover {
+    background: #3b202b !important;
+    color: #fecdd3 !important;
+}
+
+/* Mobile sidebar */
+@media (max-width: 1023px) {
+    #sidebar {
+        width: 260px !important;
+    }
+}
+
