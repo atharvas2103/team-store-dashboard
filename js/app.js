@@ -204,72 +204,70 @@ function bindEvents() {
   $('#productsBody').addEventListener('click', handleProductAction);
 }
 
+
 async function changePassword(e) {
-  e.preventDefault();
+    e.preventDefault();
 
-  const currentPassword = $('#currentPassword').value;
-  const newPassword = $('#newPassword').value;
-  const confirmPassword = $('#confirmPassword').value;
+    const currentPassword = $('#currentPassword').value;
+    const newPassword = $('#newPassword').value;
+    const confirmPassword = $('#confirmPassword').value;
 
-  const button = $('#changePasswordBtn');
-  const message = $('#passwordMessage');
+    const button = $('#changePasswordBtn');
+    const message = $('#passwordMessage');
 
-  message.classList.remove(
-    'hidden',
-    'text-rose-600',
-    'text-emerald-600'
-  );
+    message.classList.remove(
+        'hidden',
+        'text-rose-600',
+        'text-emerald-600'
+    );
 
-  if (newPassword.length < 8) {
-    message.textContent = 'Password must contain at least 8 characters.';
-    message.classList.add('text-rose-600');
-    return;
-  }
+    if (newPassword.length < 8) {
+        message.textContent =
+            'Password must contain at least 8 characters.';
+        message.classList.add('text-rose-600');
+        return;
+    }
 
-  if (newPassword === currentPassword) {
-    message.textContent = 'New password must be different from current password.';
-    message.classList.add('text-rose-600');
-    return;
-  }
+    if (newPassword === currentPassword) {
+        message.textContent =
+            'New password must be different from current password.';
+        message.classList.add('text-rose-600');
+        return;
+    }
 
-  if (newPassword !== confirmPassword) {
-    message.textContent = 'New passwords do not match.';
-    message.classList.add('text-rose-600');
-    return;
-  }
+    if (newPassword !== confirmPassword) {
+        message.textContent =
+            'New passwords do not match.';
+        message.classList.add('text-rose-600');
+        return;
+    }
 
-  button.disabled = true;
-  button.textContent = 'Updating...';
+    button.disabled = true;
+    button.textContent = 'Updating...';
 
-  try {
-    // Verify current password
-    await api.login({
-      username: state.profile.username,
-      password: currentPassword
-    });
+    try {
+        await auth.changePassword(
+            currentPassword,
+            newPassword
+        );
 
-    // Send password update request
-    await api.updateUser(state.profile.id, {
-      password: newPassword
-    });
+        $('#changePasswordForm').reset();
 
-    $('#changePasswordForm').reset();
+        message.textContent =
+            'Your password has been updated successfully.';
 
-    message.textContent =
-      'Request accepted. DummyJSON does not permanently save this change; your original password will still work next time.';
+        message.classList.add('text-emerald-600');
 
-    message.classList.add('text-emerald-600');
+    } catch (error) {
+        message.textContent =
+            error.message || 'Unable to update password.';
 
-  } catch (error) {
-    message.textContent =
-      error.message || 'Unable to verify current password.';
+        message.classList.add('text-rose-600');
 
-    message.classList.add('text-rose-600');
-
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Update Password';
-  }
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Update Password';
+    }
 }
 /* =========================================
    PROFILE PAGE
