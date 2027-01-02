@@ -327,7 +327,7 @@ async function loadProducts() {
   showLoading(true);
 
   try {
-    const result = await api.products(0, 0);
+    const result = await api.products(200, 0);
     const changes = getProductChanges();
 
     let products = (result.products || [])
