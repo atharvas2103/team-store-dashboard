@@ -1,34 +1,35 @@
 
 import { auth } from './auth.js';
 
+// Redirect to dashboard if already logged in
+if (auth.accessToken && auth.refreshToken) {
+    location.replace('index.html');
+}
+
 const form = document.querySelector('#loginForm');
 const errorBox = document.querySelector('#loginError');
 const button = document.querySelector('#loginBtn');
+const fillDemo = document.querySelector('#fillDemo');
 
-function showError(message) {
-    errorBox.textContent = message;
-    errorBox.classList.remove('hidden');
+// Fill demo credentials
+if (fillDemo) {
+    fillDemo.addEventListener('click', () => {
+        document.querySelector('#username').value = 'emilys';
+        document.querySelector('#password').value = 'emilyspass';
+    });
 }
 
-// Check whether the user already has a Supabase session
-async function checkSession() {
-    if (await auth.hasSession()) {
-        location.replace('index.html');
-    }
-}
-
-checkSession();
-
+// Login form submission
 form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     errorBox.classList.add('hidden');
 
-    const email = document.querySelector('#email').value.trim();
+    const username = document.querySelector('#username').value.trim();
     const password = document.querySelector('#password').value;
 
-    if (!email || !password) {
-        showError('Please enter your email and password.');
+    if (!username || !password) {
+        showError('Please enter both username and password.');
         return;
     }
 
@@ -36,15 +37,23 @@ form.addEventListener('submit', async (event) => {
     button.textContent = 'Signing in…';
 
     try {
-        await auth.login(email, password);
+        await auth.login(username, password);
 
         location.replace('index.html');
-
     } catch (error) {
-        showError(error.message || 'Unable to sign in. Please try again.');
-
+        showError(
+            error.message === 'Invalid credentials'
+                ? 'Incorrect username or password.'
+                : error.message
+        );
     } finally {
         button.disabled = false;
         button.innerHTML = 'Sign in <span>→</span>';
     }
 });
+
+
+function showError(message) {
+    errorBox.textContent = message;
+    errorBox.classList.remove('hidden');
+}
