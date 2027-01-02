@@ -1,19 +1,23 @@
 
-import { api, apiRequest } from './api.js';
+import { supabase } from './supabase.js';
 
-const ACCESS_KEY = 'teamstore_access';
-const REFRESH_KEY = 'teamstore_refresh';
 const USER_KEY = 'teamstore_profile';
 
+function createProfile(user) {
+    const metadata = user.user_metadata || {};
+
+    return {
+        id: user.id,
+        email: user.email || '',
+        username: metadata.username || user.email?.split('@')[0] || 'user',
+        firstName: metadata.firstName || metadata.first_name || '',
+        lastName: metadata.lastName || metadata.last_name || '',
+        role: metadata.role || 'user',
+        phone: metadata.phone || ''
+    };
+}
+
 export const auth = {
-    get accessToken() {
-        return sessionStorage.getItem(ACCESS_KEY);
-    },
-
-    get refreshToken() {
-        return sessionStorage.getItem(REFRESH_KEY);
-    },
-
     get user() {
         try {
             return JSON.parse(sessionStorage.getItem(USER_KEY) || 'null');
@@ -22,105 +26,79 @@ export const auth = {
         }
     },
 
-    save(session, profile) {
-        sessionStorage.setItem(ACCESS_KEY, session.accessToken);
-        sessionStorage.setItem(REFRESH_KEY, session.refreshToken);
-        sessionStorage.setItem(USER_KEY, JSON.stringify(profile));
+    async hasSession() {
+        const { data, error } = await supabase.auth.getSession();
+        return !error && !!data.session;
     },
 
-    clear() {
-        sessionStorage.removeItem(ACCESS_KEY);
-        sessionStorage.removeItem(REFRESH_KEY);
-        sessionStorage.removeItem(USER_KEY);
-    },
-
-    async login(username, password) {
-        const result = await api.login({
-            username,
+    async login(email, password) {
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email,
             password
         });
 
-        let profile = await api.me(result.accessToken);
+        if (error) throw new Error(error.message);
 
-        if (!profile.role) {
-            try {
-                const roleRecord = await apiRequest(`/users/${result.id}`);
+        const profile = createProfile(data.user);
 
-                profile = {
-                    ...profile,
-                    role: roleRecord.role || 'user'
-                };
-            } catch {
-                profile.role = 'user';
-            }
-        }
-
-        this.save(result, profile);
+        sessionStorage.removeItem('teamstore_access');
+        sessionStorage.removeItem('teamstore_refresh');
+        sessionStorage.setItem(USER_KEY, JSON.stringify(profile));
 
         return profile;
     },
 
-    async refresh() {
-        if (!this.refreshToken) {
-            throw new Error('Session expired. Please sign in again.');
-        }
-
-        const next = await api.refresh(this.refreshToken);
-
-        sessionStorage.setItem(ACCESS_KEY, next.accessToken);
-
-        if (next.refreshToken) {
-            sessionStorage.setItem(REFRESH_KEY, next.refreshToken);
-        }
-
-        return next.accessToken;
-    },
-
     async ensureSession() {
-        if (!this.accessToken || !this.refreshToken) {
+        const { data, error } = await supabase.auth.getUser();
+
+        if (error || !data.user) {
             this.clear();
             location.replace('login.html');
             return null;
         }
 
-        try {
-            let profile = await api.me(this.accessToken);
+        const profile = createProfile(data.user);
+        sessionStorage.setItem(USER_KEY, JSON.stringify(profile));
 
-            if (!profile.role) {
-                const roleRecord = await apiRequest(`/users/${profile.id}`);
-                profile.role = roleRecord.role || 'user';
-            }
-
-            sessionStorage.setItem(USER_KEY, JSON.stringify(profile));
-
-            return profile;
-        } catch (error) {
-            if (error.status === 401) {
-                try {
-                    const token = await this.refresh();
-
-                    let profile = await api.me(token);
-
-                    if (!profile.role) {
-                        const roleRecord = await apiRequest(`/users/${profile.id}`);
-                        profile.role = roleRecord.role || 'user';
-                    }
-
-                    sessionStorage.setItem(USER_KEY, JSON.stringify(profile));
-
-                    return profile;
-                } catch {
-                    this.clear();
-                    location.replace('login.html');
-                    return null;
-                }
-            }
-
-            throw error;
-        }
+        return profile;
     },
 
-    logout() {
+    async changePassword(currentPassword, newPassword) {
+        const { data, error } = await supabase.auth.getUser();
+
+        if (error || !data.user?.email) {
+            throw new Error('Unable to verify your account. Please sign in again.');
+        }
+
+        const { error: loginError } = await supabase.auth.signInWithPassword({
+            email: data.user.email,
+            password: currentPassword
+        });
+
+        if (loginError) {
+            throw new Error('Your current password is incorrect.');
+        }
+
+        const { error: updateError } = await supabase.auth.updateUser({
+            password: newPassword
+        });
+
+        if (updateError) throw new Error(updateError.message);
+
+        return true;
+    },
+
+    clear() {
+        sessionStorage.removeItem(USER_KEY);
+        sessionStorage.removeItem('teamstore_access');
+        sessionStorage.removeItem('teamstore_refresh');
+    },
+
+    async logout() {
+        const { error } = await supabase.auth.signOut();
+
+        if (error) throw new Error(error.message);
+
         this.clear();
         location.replace('login.html');
     }
